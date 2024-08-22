@@ -72,26 +72,26 @@ void Board::PrepareBoard(){
     Square** neighbours;
     for (int y = 0; y < GetRows(); y++){
         for (int x = 0; x < GetCols(); x++){
-        square = GetSquare(y, x);
-        neighbours = square -> GetNeighbours();
-        int near_bombs = 0;
-        int cnt = 0;
-        for (int i = -1; i < 2; i++){
-            for (int j = -1; j < 2; j++){
-                if (i == 0 && j == 0){
-                    continue;
-                } else if (y+i < 0 || y+i > GetRows()-1 || x+j< 0 || x+j > GetCols()-1){
-                    neighbours[cnt] = NULL;
-                } else {
-                    neighbours[cnt] = GetSquare(y+i, x+j);
-                    if (GetSquare(y+i, x+j) -> IsBomb()){
-                        near_bombs ++;
+            square = GetSquare(y, x);
+            neighbours = square -> GetNeighbours();
+            int near_bombs = 0;
+            int cnt = 0;
+            for (int i = -1; i < 2; i++){
+                for (int j = -1; j < 2; j++){
+                    if (i == 0 && j == 0){
+                        continue;
+                    } else if (y+i < 0 || y+i > GetRows()-1 || x+j< 0 || x+j > GetCols()-1){
+                        neighbours[cnt] = NULL;
+                    } else {
+                        neighbours[cnt] = GetSquare(y+i, x+j);
+                        if (GetSquare(y+i, x+j) -> IsBomb()){
+                            near_bombs ++;
+                        }
                     }
+                    cnt ++;
                 }
-                cnt ++;
             }
-        }
-        square -> SetNearBombs(near_bombs);
+            square -> SetNearBombs(near_bombs);
         }
     }
 }
