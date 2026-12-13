@@ -4,33 +4,42 @@
 #include "resource.h"
 #include "constants.h"
 
-Square::Square(int top, int left, int width, int height, Resource *resource): top(top), left(left), width(width), height(height){
+Square::Square(int top, int left, int width, int height, Resource *resource)
+    : top(top),
+      left(left),
+      width(width),
+      height(height),
+      resources(resource),
+      sprite(resources->EmptySquare()),
+      explosion_sprite(resources->Explosion())
+{
     open = false;
     bomb = false;
     flag = false;
     near_flags = 0;
     state = 0;
-    resources = resource;
 
-    sprite = sf::Sprite();
-    sprite.setTextureRect(sf::IntRect(0, 0, width, height));
-    sprite.setPosition(left, top);
+    sprite.setTextureRect(sf::IntRect({0, 0}, {width, height}));
+    sprite.setPosition({static_cast<float>(left), static_cast<float>(top)});
     bound = sprite.getGlobalBounds();
 
-    explosion_sprite = sf::Sprite();
-    explosion_sprite.setTexture(resources -> Explosion());
-    explosion_sprite.setPosition(left-(EXPLOSION_WIDTH - SQUARE_WIDTH)/2, top-(EXPLOSION_WIDTH - SQUARE_WIDTH)/2);
-    explosion_rect = sf::IntRect(0, 0, EXPLOSION_WIDTH, EXPLOSION_WIDTH);
+    explosion_sprite.setPosition({
+        static_cast<float>(left - (EXPLOSION_WIDTH - SQUARE_WIDTH) / 2),
+        static_cast<float>(top - (EXPLOSION_WIDTH - SQUARE_WIDTH) / 2)
+    });
+
+    explosion_rect = sf::IntRect({0, 0}, {EXPLOSION_WIDTH, EXPLOSION_WIDTH});
 }
 
 void Square::Open(){
     open = true;
+
     if (near_bombs == 0 && !IsBomb()){
         for (int i = 0; i < 8; i++){
-            if (neighbours[i] == NULL || neighbours[i] -> IsOpen() || neighbours[i] -> IsFlag()){
+            if (neighbours[i] == NULL || neighbours[i]->IsOpen() || neighbours[i]->IsFlag()){
                 continue;
             } else {
-                neighbours[i] -> Open();
+                neighbours[i]->Open();
             }
         }
     }
@@ -61,7 +70,7 @@ int Square::GetBomb(){
         return 9;
     } else {
         return near_bombs;
-    } 
+    }
 }
 
 Square** Square::GetNeighbours(){
@@ -70,92 +79,110 @@ Square** Square::GetNeighbours(){
 
 void Square::ToggleFlag(){
     flag = !flag;
+
     for (int i = 0; i < 8; i++){
         if (neighbours[i] != NULL && flag) {
-            neighbours[i] -> IncreaseFlag();
+            neighbours[i]->IncreaseFlag();
         } else if (neighbours[i] != NULL && !flag) {
-            neighbours[i] -> DecreaseFlag();
+            neighbours[i]->DecreaseFlag();
         }
     }
 }
 
 void Square::IncreaseFlag(){
-    near_flags ++;
+    near_flags++;
 }
 
 void Square::DecreaseFlag(){
-    near_flags --;
+    near_flags--;
 }
 
 void Square::Draw(sf::RenderWindow &window, bool lost, bool won, sf::Event &event){
     if (!IsOpen()){
         if (lost && IsBomb()){
-            sprite.setTexture(resources -> HiddenBomb());
+            sprite.setTexture(resources->HiddenBomb());
         } else if (won && IsBomb()){
-            sprite.setTexture(resources -> Correct());
+            sprite.setTexture(resources->Correct());
         } else if (!IsFlag()){
-            sprite.setTexture(resources -> EmptySquare());
+            sprite.setTexture(resources->EmptySquare());
         } else {
-            sprite.setTexture(resources -> Flag());
+            sprite.setTexture(resources->Flag());
         }
     } else {
         if (bomb){
-            sprite.setTexture(resources -> Bomb());
+            sprite.setTexture(resources->Bomb());
         } else if (near_bombs == 0){
-            sprite.setTexture(resources -> Zero());
+            sprite.setTexture(resources->Zero());
         } else if (near_bombs == 1){
-            sprite.setTexture(resources -> One());
+            sprite.setTexture(resources->One());
         } else if (near_bombs == 2){
-            sprite.setTexture(resources -> Two());
+            sprite.setTexture(resources->Two());
         } else if (near_bombs == 3){
-            sprite.setTexture(resources -> Three());
+            sprite.setTexture(resources->Three());
         } else if (near_bombs == 4){
-            sprite.setTexture(resources -> Four());
+            sprite.setTexture(resources->Four());
         } else if (near_bombs == 5){
-            sprite.setTexture(resources -> Five());
+            sprite.setTexture(resources->Five());
         } else if (near_bombs == 6){
-            sprite.setTexture(resources -> Six());
+            sprite.setTexture(resources->Six());
         } else if (near_bombs == 7){
-            sprite.setTexture(resources -> Seven());
+            sprite.setTexture(resources->Seven());
         } else if (near_bombs == 8){
-            sprite.setTexture(resources -> Eight());
+            sprite.setTexture(resources->Eight());
         }
     }
 
     sf::Vector2i mouse_position = sf::Mouse::getPosition(window);
-    if (bound.contains(mouse_position.x, mouse_position.y) && !lost && !won){
-        if (event.type == sf::Event::MouseButtonReleased && event.mouseButton.button == sf::Mouse::Left && !IsFlag()){
+
+    if (bound.contains({
+        static_cast<float>(mouse_position.x),
+        static_cast<float>(mouse_position.y)
+    }) && !lost && !won){
+
+        if (const auto* mouseReleased = event.getIf<sf::Event::MouseButtonReleased>();
+            mouseReleased && mouseReleased->button == sf::Mouse::Button::Left && !IsFlag()){
+
             if (!IsOpen()){
                 Open();
             } else {
                 for (int i = 0; i < 8; i++){
-                    if (neighbours[i] != NULL && !(neighbours[i] -> IsFlag()) && near_flags == near_bombs) {
-                        neighbours[i] -> Open();
+                    if (neighbours[i] != NULL &&
+                        !(neighbours[i]->IsFlag()) &&
+                        near_flags == near_bombs){
+
+                        neighbours[i]->Open();
                     }
                 }
             }
-        } else if (event.type == sf::Event::MouseButtonReleased && event.mouseButton.button == sf::Mouse::Right) {
+
+        } else if (const auto* mouseReleased = event.getIf<sf::Event::MouseButtonReleased>();
+                   mouseReleased && mouseReleased->button == sf::Mouse::Button::Right) {
+
             if (!IsOpen()) {
                 ToggleFlag();
             }
         }
-        sprite.setScale(1.02f, 1.02f);
+
+        sprite.setScale({1.02f, 1.02f});
         sprite.setColor(COLOR_FADE);
+
     } else {
-        sprite.setScale(1.0f, 1.0f);
+        sprite.setScale({1.0f, 1.0f});
         sprite.setColor(COLOR_NO_FADE);
     }
-    
+
     window.draw(sprite);
 }
 
 void Square::Explosion(sf::RenderWindow &window){
     explosion_sprite.setTextureRect(explosion_rect);
+
     if (state <= 8){
         window.draw(explosion_sprite);
+
         if (clock.getElapsedTime().asSeconds() > 0.1f){
-            explosion_rect.top += 64;
-            state ++;
+            explosion_rect.position.y += 64;
+            state++;
             clock.restart();
         }
     }

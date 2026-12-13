@@ -5,20 +5,25 @@
 #include "board.h"
 #include "constants.h"
 
-int main(){
+int main() {
 
-    sf::RenderWindow window(sf::VideoMode(WINDOW_WIDTH, WINDOW_HEIGHT), "Minesweeper", sf::Style::Titlebar | sf::Style::Close);
-    
+    sf::RenderWindow window(
+        sf::VideoMode({WINDOW_WIDTH, WINDOW_HEIGHT}),
+        "Minesweeper",
+        sf::Style::Titlebar | sf::Style::Close
+    );
+
     sf::Image icon;
-    icon.loadFromFile("../assets/bomb.png");
-    sf::Vector2u v = icon.getSize();
-    window.setIcon(v.x, v.y, icon.getPixelsPtr());
+    if (icon.loadFromFile("../assets/bomb.png")) {
+        sf::Vector2u v = icon.getSize();
+        window.setIcon(v, icon.getPixelsPtr());
+    }
 
-    while(true){
+    while (true) {
         Board board(HEIGHT, WIDTH, BOMBS);
-        //board.PrintBoard();
-        if (!board.Draw(window)){
-        break;
+        // board.PrintBoard();
+        if (!board.Draw(window)) {
+            break;
         }
     }
 

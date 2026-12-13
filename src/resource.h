@@ -1,6 +1,9 @@
 #ifndef RESOURCE
 #define RESOURCE
 
+#include <string>
+#include <SFML/Graphics.hpp>
+
 class Resource{
     private:
         std::string path;
@@ -21,6 +24,7 @@ class Resource{
         sf::Texture texture_explosion;
         sf::Texture texture_laser;
         sf::Texture texture_restart;
+
     public:
         Resource();
         sf::Texture& EmptySquare();

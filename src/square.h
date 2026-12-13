@@ -16,12 +16,13 @@ class Square{
         int width;
         int height;
         int state;
+        Resource* resources;
         sf::Sprite sprite;
         sf::FloatRect bound;
-        Resource* resources;
         sf::Sprite explosion_sprite;
         sf::IntRect explosion_rect;
         sf::Clock clock;
+
     public:
         Square(int top, int left, int width, int height, Resource *resource);
         void Open();

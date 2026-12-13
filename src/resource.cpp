@@ -1,42 +1,59 @@
 #include <SFML/Graphics.hpp>
 #include <filesystem>
+#include <iostream>
 #include "resource.h"
 
-Resource::Resource(){
-    texture_empty = sf::Texture();
-    texture_empty.loadFromFile(path + "../assets/Empty.png");
-    texture_bomb = sf::Texture();
-    texture_bomb.loadFromFile(path + "../assets/bomb.png");
-    texture_hidden_bomb = sf::Texture();
-    texture_hidden_bomb.loadFromFile(path + "../assets/hiddenbomb.png");
-    texture_explosion = sf::Texture();
-    texture_explosion.loadFromFile(path + "../assets/explosion.png");
-    texture_laser = sf::Texture();
-    texture_laser.loadFromFile(path + "../assets/laser.png");
-    texture_flag = sf::Texture();
-    texture_flag.loadFromFile(path + "../assets/flag.png");
-    texture_correct = sf::Texture();
-    texture_correct.loadFromFile(path + "../assets/correct.png");
-    texture_restart = sf::Texture();
-    texture_restart.loadFromFile(path + "../assets/restart.png");
-    texture_zero = sf::Texture();
-    texture_zero.loadFromFile(path + "../assets/zero.png");
-    texture_one = sf::Texture();
-    texture_one.loadFromFile(path + "../assets/one.png");
-    texture_two = sf::Texture();
-    texture_two.loadFromFile(path + "../assets/two.png");
-    texture_three = sf::Texture();
-    texture_three.loadFromFile(path + "../assets/three.png");
-    texture_four = sf::Texture();
-    texture_four.loadFromFile(path + "../assets/four.png");
-    texture_five = sf::Texture();
-    texture_five.loadFromFile(path + "../assets/five.png");
-    texture_six = sf::Texture();
-    texture_six.loadFromFile(path + "../assets/six.png");
-    texture_seven = sf::Texture();
-    texture_seven.loadFromFile(path + "../assets/seven.png");
-    texture_eight = sf::Texture();
-    texture_eight.loadFromFile( path + "../assets/eight.png");
+Resource::Resource() {
+    if (!texture_empty.loadFromFile(path + "../assets/Empty.png"))
+        std::cerr << "Failed to load Empty.png\n";
+
+    if (!texture_bomb.loadFromFile(path + "../assets/bomb.png"))
+        std::cerr << "Failed to load bomb.png\n";
+
+    if (!texture_hidden_bomb.loadFromFile(path + "../assets/hiddenbomb.png"))
+        std::cerr << "Failed to load hiddenbomb.png\n";
+
+    if (!texture_explosion.loadFromFile(path + "../assets/explosion.png"))
+        std::cerr << "Failed to load explosion.png\n";
+
+    if (!texture_laser.loadFromFile(path + "../assets/laser.png"))
+        std::cerr << "Failed to load laser.png\n";
+
+    if (!texture_flag.loadFromFile(path + "../assets/flag.png"))
+        std::cerr << "Failed to load flag.png\n";
+
+    if (!texture_correct.loadFromFile(path + "../assets/correct.png"))
+        std::cerr << "Failed to load correct.png\n";
+
+    if (!texture_restart.loadFromFile(path + "../assets/restart.png"))
+        std::cerr << "Failed to load restart.png\n";
+
+    if (!texture_zero.loadFromFile(path + "../assets/zero.png"))
+        std::cerr << "Failed to load zero.png\n";
+
+    if (!texture_one.loadFromFile(path + "../assets/one.png"))
+        std::cerr << "Failed to load one.png\n";
+
+    if (!texture_two.loadFromFile(path + "../assets/two.png"))
+        std::cerr << "Failed to load two.png\n";
+
+    if (!texture_three.loadFromFile(path + "../assets/three.png"))
+        std::cerr << "Failed to load three.png\n";
+
+    if (!texture_four.loadFromFile(path + "../assets/four.png"))
+        std::cerr << "Failed to load four.png\n";
+
+    if (!texture_five.loadFromFile(path + "../assets/five.png"))
+        std::cerr << "Failed to load five.png\n";
+
+    if (!texture_six.loadFromFile(path + "../assets/six.png"))
+        std::cerr << "Failed to load six.png\n";
+
+    if (!texture_seven.loadFromFile(path + "../assets/seven.png"))
+        std::cerr << "Failed to load seven.png\n";
+
+    if (!texture_eight.loadFromFile(path + "../assets/eight.png"))
+        std::cerr << "Failed to load eight.png\n";
 }
 
 sf::Texture& Resource::EmptySquare(){
