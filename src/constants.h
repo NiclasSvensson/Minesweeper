@@ -15,6 +15,11 @@ const int WINDOW_HEIGHT = HEIGHT*SQUARE_WIDTH + (HEIGHT-1)*BETWEEN + MARGIN + 12
 const sf::Color COLOR_FADE(255, 255, 255, 100);
 const sf::Color COLOR_NO_FADE(255, 255, 255, 255);
 
+const int PANEL_PADDING = 12;
+const sf::Color COLOR_BACKGROUND(27, 34, 51);
+const sf::Color COLOR_PANEL(42, 53, 80);
+const sf::Color COLOR_PANEL_EDGE(58, 72, 105);
+
 static_assert(BOMBS < WIDTH*HEIGHT, "More bombs than sqaures!");
 
 #endif

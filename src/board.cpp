@@ -35,7 +35,7 @@ Board::Board(int num_row, int num_col, int num_bombs)
     PrepareBoard();
 
     restart_sprite.setScale({3.5f, 3.5f});
-    restart_sprite.setPosition({MARGIN, MARGIN + HEIGHT*(SQUARE_WIDTH+BETWEEN) + BETWEEN});
+    restart_sprite.setPosition({MARGIN, MARGIN + HEIGHT*(SQUARE_WIDTH+BETWEEN) + BETWEEN + PANEL_PADDING});
     restart_bound = restart_sprite.getGlobalBounds();
 
     laser_sprite.setScale({
@@ -182,8 +182,19 @@ void Board::Laser(sf::RenderWindow &window){
 bool Board::Draw(sf::RenderWindow &window){
     int open;
 
+    // Panel framing the grid of squares
+    sf::RectangleShape panel({
+        static_cast<float>(cols*(SQUARE_WIDTH+BETWEEN) - BETWEEN + 2*PANEL_PADDING),
+        static_cast<float>(rows*(SQUARE_WIDTH+BETWEEN) - BETWEEN + 2*PANEL_PADDING)
+    });
+    panel.setPosition({MARGIN - PANEL_PADDING, MARGIN - PANEL_PADDING});
+    panel.setFillColor(COLOR_PANEL);
+    panel.setOutlineColor(COLOR_PANEL_EDGE);
+    panel.setOutlineThickness(-1.0f);
+
     while (window.isOpen()){
-        window.clear(sf::Color(100, 100, 100));
+        window.clear(COLOR_BACKGROUND);
+        window.draw(panel);
 
         sf::Event event = sf::Event::Closed{};
 
